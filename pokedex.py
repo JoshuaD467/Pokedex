@@ -8,7 +8,6 @@ for pokemon in data:
   print(pokemon['name']['english'])
 
 def pokemon_printer():
-<<<<<<< Updated upstream
   while True:
     language = input("Choose a language (English,Chinese,Japanese,French): ").lower()
     if language in data[0]['name']:
@@ -25,11 +24,6 @@ def pokemon_printer():
         print("Id not found. Please try again.")
     except ValueError:
       print("Invalid id. Please enter a number.")
-=======
-        language = input("What language do you want to print? english/french/chinese/japanese: ").lower()
-        id = int(input("What pokemon would you like to find the name of? Print the id: "))
-        print(data[id - 1]['name'][language])
->>>>>>> Stashed changes
 pokemon_printer()
 
 def pokemon_type():
@@ -37,7 +31,6 @@ def pokemon_type():
     type = input("Enter a pokemon type: ").capitalize()
     found = False
     for pokemon in data:
-<<<<<<< Updated upstream
       if type in pokemon['type']:
         print(pokemon['name']['english'])
         found = True
@@ -52,7 +45,7 @@ def pokemon_searcher():
     search = input("Enter a pokemon name: ").lower()
     found = False
     for pokemon in data:
-      if search in pokemon['name']['english'].lower():
+      if search in pokemon['name']['english']:
         print(pokemon['name']['english'])
         found = True
     if found:
@@ -76,22 +69,6 @@ def pokemon_moves():
     else:
       print("No pokemon found for that name. Please try again.")
 pokemon_moves()
-=======
-        if type in pokemon['type']:
-            print(pokemon['name']['english'])
-    print("Here are the moves that the pokemon can learn: ")
-    for pokemon in data2:
-        if type in pokemon['type']:
-            print(f'{pokemon['accuracy']},{pokemon['ename']},{pokemon['power']}')
-
-
-def pokemon_finder():
-    search = input("What pokemon would you like to find?: ")
-    
-
-
-
->>>>>>> Stashed changes
 
 # Create a function that will take the data from the JSON file and you will iterate through the list of 
 # pokemon and print each pokemons name.
