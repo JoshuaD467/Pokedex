@@ -51,7 +51,7 @@ def pokemon_searcher():
     if found:
       break
     else:
-      print("No pokemon found for this name. Plese try again.")
+      print("No pokemon found for this name. Please try again.")
 pokemon_searcher()
 
 def pokemon_moves():
