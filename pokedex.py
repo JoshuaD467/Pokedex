@@ -8,65 +8,68 @@ for pokemon in data:
   print(pokemon['name']['english'])
 
 def pokemon_printer():
-  while True:
+  found = False
+  while found == False:
     language = input("Choose a language (English,Chinese,Japanese,French): ").lower()
     if language in data[0]['name']:
-      break
-    else:
+      found = True
+    if found == False:
       print(f"Language not found. Please try again.")
-  while True:
+
+  found_id = False
+  while found_id == False:
     try:
       id = int(input("Enter the pokemon id (1 - 809): "))
       if 1 <= id <= 809:
         print (data[id - 1]['name'][language])
-        break
-      else:
-        print("Id not found. Please try again.")
+        found_id = True
+      if found_id == False:
+        print("Id not found. Try again.")
     except ValueError:
-      print("Invalid id. Please enter a number.")
+      print("Invalid Id please try again.")
 pokemon_printer()
 
+
 def pokemon_type():
-  while True:
+  found_type = False
+  while found_type == False:
     type = input("Enter a pokemon type: ").capitalize()
-    found = False
     for pokemon in data:
       if type in pokemon['type']:
         print(pokemon['name']['english'])
-        found = True
-    if found:
-      break
-    else:
+        found_type = True
+    if found_type == False:
       print(f"No pokemon found for that type. Please try again.")
 pokemon_type()
       
 def pokemon_searcher():
-  while True:
+  found_name = False
+  while found_name == False:
     search = input("Enter a pokemon name: ").lower()
-    found = False
     for pokemon in data:
-      if search in pokemon['name']['english']:
+      if search in pokemon['name']['english'].lower():
         print(pokemon['name']['english'])
-        found = True
-    if found:
-      break
-    else:
+        found_name = True
+    if found_name == False:
       print("No pokemon found for this name. Please try again.")
 pokemon_searcher()
 
 def pokemon_moves():
-  while True:
-    moves = input("Enter a pokemon name to see their moves: ").lower()
-    found = False
-    for pokemon in data:
-      if pokemon['name']['english'].lower() == moves:
-        found = True
-        for move in data2:
-          if move['type'] in pokemon ['type']:
-            print(f"{move['ename']} ({move['type']}) - Power: {move['power']}, Accuracy: {move['accuracy']}, PP: {move['pp']}")
-    if found:
-      break
-    else:
+  found_pokemon = False
+  moves = input("Enter a pokemon name to see their moves: ").lower()
+  for pokemon in data:
+    if pokemon['name']['english'].lower() == moves:
+      found_pokemon = True
+  if found_pokemon == False:
+      print("Please try again.")
+
+  found_move = False
+  while found_move == False:
+    for move in data2:
+      if move['type'] in pokemon ['type']:
+        print(f"{move['ename']} ({move['type']}) - Power: {move['power']}, Accuracy: {move['accuracy']}, PP: {move['pp']}")
+        found_move = True
+    if found_move == False:
       print("No pokemon found for that name. Please try again.")
 pokemon_moves()
 
